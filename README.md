@@ -24,7 +24,7 @@ Built by **Md Zobair Khan** — network engineer, [MANRS](https://manrs.org) Fel
 - **Ask anything routable** — `check 1.1.1.0/24`, `AS13335`, `is 103.146.220.0/23 safe via AS58587?`
 - **Live findings, then judgement** — origins and RPKI state are fetched per question (RIPEstat Data API; Cloudflare Radar-ready), handed to the model as a facts block, and explained with a verdict line, tight bullets, and **first MOP steps** when something is RPKI-invalid
 - **Watch mode** — `watch 1.1.1.0/24 AS13335` (or the sidebar form) arms an hourly re-check; a state flip (`valid → invalid`, origin story changes) raises a broadcast alert
-- **Ops-friendly surface** — `curl https://<worker>/agents/prefix-sentry/ops` returns the watchlist, alerts and last sweep as JSON
+- **Ops-friendly surface** — `curl https://prefix-sentry.kzobair.workers.dev/agents/prefix-sentry/ops` returns the watchlist, alerts and last sweep as JSON
 
 ## Architecture
 
