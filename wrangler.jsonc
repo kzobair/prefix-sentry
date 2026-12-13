@@ -1,0 +1,39 @@
+{
+  // PrefixSentry — AI routing-security agent on the Cloudflare Agents SDK
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "prefix-sentry",
+  "main": "src/server.ts",
+  "compatibility_date": "2025-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Workers AI — Llama 3.3 runs through this binding (no API keys needed)
+  "ai": {
+    "binding": "AI"
+  },
+
+  // The agent: one Durable Object class with SQLite-backed state
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "PrefixSentry",
+        "class_name": "PrefixSentry"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["PrefixSentry"]
+    }
+  ],
+
+  // Chat UI — static assets; /agents/* always reaches the Worker
+  "assets": {
+    "directory": "public",
+    "run_worker_first": ["/agents/*", "/api/*"]
+  },
+
+  "observability": {
+    "enabled": true
+  }
+}
