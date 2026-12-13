@@ -2,6 +2,8 @@
 
 **An AI routing-security agent on Cloudflare's Agents SDK.** Chat with it about any prefix or ASN: it pulls **live BGP origin and RPKI validation data**, explains route health in plain operator language using **Llama 3.3 on Workers AI**, keeps a **durable watchlist** (Durable Object SQLite), and **re-checks it hourly** — raising an alert the moment a watched route's RPKI state changes.
 
+**Live demo:** https://prefix-sentry.kzobair.workers.dev
+
 Built by **Md Zobair Khan** — network engineer, [MANRS](https://manrs.org) Fellow (2020) & Ambassador (2021), SANOG/bdNOG speaker — as the optional assignment for Cloudflare's **Network Operations Engineer** role.
 
 > Why this app: the role is about triage, root-cause analysis and documentation at global scale. PrefixSentry automates the first ten minutes of every routing incident — *"is this prefix announced by who should announce it, does RPKI agree, and what do I do if not?"* — and turns the answer into operator language. It is the MANRS mission, implemented on Cloudflare primitives.
@@ -55,7 +57,7 @@ npm install
 npx wrangler deploy        # first run opens browser login
 ```
 
-Open `https://prefix-sentry.<your-subdomain>.workers.dev`, and try:
+Open `https://prefix-sentry.kzobair.workers.dev`, and try:
 
 ```
 check 1.1.1.0/24
